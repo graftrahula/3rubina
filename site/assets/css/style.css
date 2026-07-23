@@ -1,0 +1,197 @@
+/* ============================================================
+   Тема сайта. Цвета собраны в одном месте — их легко поменять.
+   Когда будет логотип, подставим точные цвета сюда.
+   ============================================================ */
+:root {
+  --color-primary: #1f6f78;      /* основной цвет (кнопки, ссылки) */
+  --color-primary-dark: #164f56;
+  --color-accent: #f2994a;       /* акцент (призывы к действию) */
+  --color-accent-dark: #d97e2e;
+  --color-bg: #ffffff;
+  --color-bg-soft: #f5f8f8;
+  --color-text: #1d2b2c;
+  --color-text-soft: #56656a;
+  --color-border: #e3ebeb;
+  --radius: 14px;
+  --shadow: 0 6px 24px rgba(20, 60, 64, 0.08);
+  --maxw: 1120px;
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  color: var(--color-text);
+  background: var(--color-bg);
+  line-height: 1.6;
+  font-size: 17px;
+}
+
+h1, h2, h3 { line-height: 1.25; color: var(--color-text); }
+h1 { font-size: clamp(1.9rem, 5vw, 2.8rem); margin: 0 0 .5em; }
+h2 { font-size: clamp(1.5rem, 3.5vw, 2rem); margin: 0 0 .6em; }
+h3 { font-size: 1.2rem; margin: 0 0 .4em; }
+
+p { margin: 0 0 1em; color: var(--color-text-soft); }
+
+a { color: var(--color-primary); }
+
+img { max-width: 100%; height: auto; display: block; }
+
+.container { width: 100%; max-width: var(--maxw); margin: 0 auto; padding: 0 20px; }
+
+/* -------- Кнопки -------- */
+.btn {
+  display: inline-block;
+  padding: 13px 26px;
+  border-radius: var(--radius);
+  font-weight: 600;
+  text-decoration: none;
+  text-align: center;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: transform .12s ease, background .2s ease;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn-primary { background: var(--color-accent); color: #fff; }
+.btn-primary:hover { background: var(--color-accent-dark); }
+.btn-outline { background: transparent; border-color: var(--color-primary); color: var(--color-primary); }
+.btn-outline:hover { background: var(--color-primary); color: #fff; }
+
+/* -------- Шапка -------- */
+.site-header {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(255,255,255,.92);
+  backdrop-filter: saturate(180%) blur(8px);
+  border-bottom: 1px solid var(--color-border);
+}
+.nav {
+  display: flex; align-items: center; justify-content: space-between;
+  height: 68px;
+}
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--color-text); font-weight: 700; }
+.brand img { height: 40px; width: auto; }
+.brand .brand-name { font-size: 1.15rem; }
+
+.nav-links { display: flex; align-items: center; gap: 6px; list-style: none; margin: 0; padding: 0; }
+.nav-links a {
+  text-decoration: none; color: var(--color-text); font-weight: 500;
+  padding: 8px 14px; border-radius: 10px; transition: background .2s;
+}
+.nav-links a:hover { background: var(--color-bg-soft); }
+.nav-links a.active { color: var(--color-primary); background: var(--color-bg-soft); }
+.nav-links .btn { padding: 9px 18px; }
+
+.nav-toggle {
+  display: none; background: none; border: 0; cursor: pointer;
+  width: 44px; height: 44px; padding: 10px;
+}
+.nav-toggle span { display: block; height: 2.5px; background: var(--color-text); border-radius: 2px; margin: 5px 0; transition: .25s; }
+
+/* -------- Секции -------- */
+.section { padding: 72px 0; }
+.section-soft { background: var(--color-bg-soft); }
+.section-title { text-align: center; margin-bottom: 44px; }
+.section-title p { max-width: 640px; margin: 0 auto; }
+
+/* -------- Герой -------- */
+.hero { padding: 84px 0 72px; background: linear-gradient(160deg, var(--color-bg-soft), #fff); }
+.hero-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 48px; align-items: center; }
+.hero .lead { font-size: 1.2rem; color: var(--color-text-soft); }
+.hero-actions { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 24px; }
+.hero-card {
+  background: #fff; border: 1px solid var(--color-border); border-radius: 20px;
+  box-shadow: var(--shadow); padding: 32px; text-align: center;
+}
+.hero-card .num { font-size: 2.4rem; font-weight: 800; color: var(--color-primary); }
+
+/* -------- Карточки -------- */
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.card {
+  background: #fff; border: 1px solid var(--color-border); border-radius: var(--radius);
+  padding: 28px; box-shadow: var(--shadow);
+}
+.card .ico {
+  width: 52px; height: 52px; border-radius: 14px; margin-bottom: 16px;
+  display: grid; place-items: center; font-size: 26px;
+  background: var(--color-bg-soft);
+}
+
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; text-align: center; }
+.stat .num { font-size: 2.4rem; font-weight: 800; color: var(--color-primary); }
+.stat p { margin: 0; }
+
+/* -------- Полоса призыва -------- */
+.cta {
+  background: var(--color-primary); color: #fff; border-radius: 24px;
+  padding: 48px; text-align: center; margin: 0 auto;
+}
+.cta h2 { color: #fff; }
+.cta p { color: rgba(255,255,255,.85); }
+
+/* -------- Способы помочь / реквизиты -------- */
+.help-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+.requisites {
+  background: var(--color-bg-soft); border: 1px dashed var(--color-border);
+  border-radius: var(--radius); padding: 24px;
+}
+.requisites dl { display: grid; grid-template-columns: 200px 1fr; gap: 10px 20px; margin: 0; }
+.requisites dt { font-weight: 600; color: var(--color-text); }
+.requisites dd { margin: 0; color: var(--color-text-soft); }
+
+/* -------- Отчёты -------- */
+.report-list { display: grid; gap: 16px; }
+.report {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  background: #fff; border: 1px solid var(--color-border); border-radius: var(--radius);
+  padding: 20px 24px;
+}
+.report .meta { color: var(--color-text-soft); font-size: .95rem; }
+
+/* -------- Контакты -------- */
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+.contact-item { display: flex; gap: 14px; margin-bottom: 20px; }
+.contact-item .ico { font-size: 22px; }
+
+/* -------- Подвал -------- */
+.site-footer { background: #12292b; color: #cdd9d9; padding: 48px 0 28px; margin-top: 20px; }
+.footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 32px; }
+.site-footer a { color: #cdd9d9; text-decoration: none; }
+.site-footer a:hover { color: #fff; }
+.site-footer h4 { color: #fff; margin: 0 0 14px; font-size: 1rem; }
+.footer-links { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.footer-bottom { border-top: 1px solid rgba(255,255,255,.1); margin-top: 32px; padding-top: 20px; font-size: .9rem; color: #8aa0a0; text-align: center; }
+
+/* -------- Утилиты -------- */
+.center { text-align: center; }
+.mt-32 { margin-top: 32px; }
+.note { background: #fff7ec; border: 1px solid #f6d9b0; color: #8a5a1a; padding: 12px 16px; border-radius: 10px; font-size: .92rem; }
+
+/* ============================================================
+   Мобильная версия
+   ============================================================ */
+@media (max-width: 860px) {
+  .hero-grid { grid-template-columns: 1fr; }
+  .cards, .stats { grid-template-columns: 1fr; }
+  .help-list, .contact-grid, .footer-grid { grid-template-columns: 1fr; }
+  .requisites dl { grid-template-columns: 1fr; gap: 4px 0; }
+  .requisites dd { margin-bottom: 10px; }
+
+  .nav-toggle { display: block; }
+  .nav-links {
+    position: absolute; top: 68px; left: 0; right: 0;
+    flex-direction: column; align-items: stretch; gap: 0;
+    background: #fff; border-bottom: 1px solid var(--color-border);
+    padding: 8px 16px 16px; box-shadow: var(--shadow);
+    display: none;
+  }
+  .nav-links.open { display: flex; }
+  .nav-links a { padding: 12px 14px; }
+  .nav-links .btn { margin-top: 8px; }
+  .cta { padding: 32px 22px; }
+  .section { padding: 52px 0; }
+}
