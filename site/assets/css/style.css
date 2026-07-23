@@ -3,17 +3,17 @@
    Когда будет логотип, подставим точные цвета сюда.
    ============================================================ */
 :root {
-  --color-primary: #1f6f78;      /* основной цвет (кнопки, ссылки) */
-  --color-primary-dark: #164f56;
-  --color-accent: #f2994a;       /* акцент (призывы к действию) */
-  --color-accent-dark: #d97e2e;
+  --color-primary: #9b1c24;      /* рубиновый — основной цвет (кнопки, ссылки) */
+  --color-primary-dark: #7a151b;
+  --color-accent: #c0272e;       /* яркий рубин — акцент (призывы к действию) */
+  --color-accent-dark: #9b1c24;
   --color-bg: #ffffff;
-  --color-bg-soft: #f5f8f8;
-  --color-text: #1d2b2c;
-  --color-text-soft: #56656a;
-  --color-border: #e3ebeb;
+  --color-bg-soft: #faf5f5;
+  --color-text: #241012;
+  --color-text-soft: #6b5658;
+  --color-border: #efe1e2;
   --radius: 14px;
-  --shadow: 0 6px 24px rgba(20, 60, 64, 0.08);
+  --shadow: 0 6px 24px rgba(120, 20, 26, 0.08);
   --maxw: 1120px;
   --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
 }
@@ -99,7 +99,7 @@ img { max-width: 100%; height: auto; display: block; }
 .section-title p { max-width: 640px; margin: 0 auto; }
 
 /* -------- Герой -------- */
-.hero { padding: 84px 0 72px; background: linear-gradient(160deg, var(--color-bg-soft), #fff); }
+.hero { padding: 84px 0 72px; background: linear-gradient(160deg, #f7ebec, #fff); }
 .hero-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 48px; align-items: center; }
 .hero .lead { font-size: 1.2rem; color: var(--color-text-soft); }
 .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 24px; }
@@ -158,13 +158,14 @@ img { max-width: 100%; height: auto; display: block; }
 .contact-item .ico { font-size: 22px; }
 
 /* -------- Подвал -------- */
-.site-footer { background: #12292b; color: #cdd9d9; padding: 48px 0 28px; margin-top: 20px; }
+.site-footer { background: #2b0d0f; color: #e5cfd0; padding: 48px 0 28px; margin-top: 20px; }
 .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 32px; }
-.site-footer a { color: #cdd9d9; text-decoration: none; }
+.site-footer a { color: #e5cfd0; text-decoration: none; }
 .site-footer a:hover { color: #fff; }
 .site-footer h4 { color: #fff; margin: 0 0 14px; font-size: 1rem; }
 .footer-links { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-.footer-bottom { border-top: 1px solid rgba(255,255,255,.1); margin-top: 32px; padding-top: 20px; font-size: .9rem; color: #8aa0a0; text-align: center; }
+.footer-muted { color: #b28d8f; }
+.footer-bottom { border-top: 1px solid rgba(255,255,255,.12); margin-top: 32px; padding-top: 20px; font-size: .9rem; color: #b28d8f; text-align: center; }
 
 /* -------- Утилиты -------- */
 .center { text-align: center; }
