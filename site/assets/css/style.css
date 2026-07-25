@@ -167,6 +167,30 @@ img { max-width: 100%; height: auto; display: block; }
 .footer-muted { color: #b28d8f; }
 .footer-bottom { border-top: 1px solid rgba(255,255,255,.12); margin-top: 32px; padding-top: 20px; font-size: .9rem; color: #b28d8f; text-align: center; }
 
+/* -------- Команда: карточки на главной -------- */
+.team-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.team-card {
+  background: #fff; border: 1px solid var(--color-border); border-radius: var(--radius);
+  box-shadow: var(--shadow); overflow: hidden; text-align: center;
+}
+.team-card img { width: 100%; aspect-ratio: 4/5; object-fit: cover; object-position: center top; }
+.team-card .body { padding: 18px 18px 22px; }
+.team-card h3 { margin: 0 0 4px; }
+.team-card .role { color: var(--color-primary); font-weight: 600; font-size: .95rem; margin: 0; }
+
+/* -------- Команда: подробно на странице «О фонде» -------- */
+.member {
+  display: grid; grid-template-columns: 260px 1fr; gap: 32px; align-items: start;
+  padding: 32px 0; border-top: 1px solid var(--color-border);
+}
+.member:first-of-type { border-top: 0; }
+.member .photo {
+  width: 100%; aspect-ratio: 4/5; object-fit: cover; object-position: center top;
+  border-radius: var(--radius); box-shadow: var(--shadow);
+}
+.member .role { color: var(--color-primary); font-weight: 600; margin: 0 0 14px; }
+.member h3 { margin: 0 0 2px; font-size: 1.4rem; }
+
 /* -------- Утилиты -------- */
 .center { text-align: center; }
 .mt-32 { margin-top: 32px; }
@@ -178,6 +202,9 @@ img { max-width: 100%; height: auto; display: block; }
 @media (max-width: 860px) {
   .hero-grid { grid-template-columns: 1fr; }
   .cards, .stats { grid-template-columns: 1fr; }
+  .team-grid { grid-template-columns: 1fr; max-width: 380px; margin: 0 auto; }
+  .member { grid-template-columns: 1fr; gap: 16px; }
+  .member .photo { max-width: 240px; }
   .help-list, .contact-grid, .footer-grid { grid-template-columns: 1fr; }
   .requisites dl { grid-template-columns: 1fr; gap: 4px 0; }
   .requisites dd { margin-bottom: 10px; }
