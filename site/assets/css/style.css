@@ -167,6 +167,25 @@ img { max-width: 100%; height: auto; display: block; }
 .footer-muted { color: #b28d8f; }
 .footer-bottom { border-top: 1px solid rgba(255,255,255,.12); margin-top: 32px; padding-top: 20px; font-size: .9rem; color: #b28d8f; text-align: center; }
 
+/* -------- Онлайн-оплата (ЮKassa) -------- */
+.pay-online {
+  display: grid; grid-template-columns: 1fr auto; gap: 36px; align-items: center;
+  background: #fff; border: 2px solid var(--color-primary); border-radius: 20px;
+  box-shadow: var(--shadow); padding: 32px;
+}
+.pay-online h2 { margin: 0 0 10px; }
+.pay-online .btn { font-size: 1.1rem; padding: 15px 34px; }
+.pay-online .qr { text-align: center; }
+.pay-online .qr img {
+  width: 172px; height: 172px; display: block; margin: 0 auto 8px;
+  border: 1px solid var(--color-border); border-radius: 12px; background: #fff; padding: 8px;
+}
+.pay-online .qr span { font-size: .85rem; color: var(--color-text-soft); }
+@media (max-width: 860px) {
+  .pay-online { grid-template-columns: 1fr; gap: 24px; text-align: center; padding: 24px; }
+  .pay-online .qr { display: none; }
+}
+
 /* -------- Команда: карточки на главной -------- */
 .team-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
 .team-card {
